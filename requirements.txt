@@ -1,0 +1,6 @@
+# The ETL, loader, embedder and benchmarks use the Python standard library only.
+# Tests and lint:
+pytest>=7.0
+ruff>=0.1.0
+# MCP server (mcp_server/server.py):
+fastmcp>=2.0
