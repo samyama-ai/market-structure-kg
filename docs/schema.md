@@ -161,3 +161,86 @@ Count the whole group with `market_maker_group: true` (42), not by walking the t
 changed. Load into a new tenant (`python -m etl.loader --graph <new>`, which refuses a non-empty one)
 or import `../data/marketstructure/marketstructure_embedded.sgsnap`, which is already v2.3.
 
+## Schema
+
+<!-- schema:begin -->
+<!-- samyama schema marketstructure_embedded_vector.sgsnap | Samyama Graph v1.20.0 | sha256 8090c1cdf81a590f4fcd2b3f0a151f6ff82d7d935e20e219ba2c615217d92900 | 2026-12-31 -->
+```mermaid
+graph LR
+    Account["Account<br/>24"]
+    Alert["Alert<br/>2"]
+    Bond["Bond<br/>8741"]
+    Convention["Convention<br/>1"]
+    Counterparty["Counterparty<br/>4"]
+    Country["Country<br/>14"]
+    Dataset["Dataset<br/>17"]
+    Document["Document<br/>2"]
+    ETF["ETF<br/>877"]
+    Equity["Equity<br/>6123"]
+    Infrastructure["Infrastructure<br/>12"]
+    Instrument["Instrument<br/>15617"]
+    Issuer["Issuer<br/>6534"]
+    LegalEntity["LegalEntity<br/>6704"]
+    OptionChain["OptionChain<br/>400"]
+    Regulator["Regulator<br/>4"]
+    Scenario["Scenario<br/>38"]
+    Transaction["Transaction<br/>98"]
+    Venue["Venue<br/>15"]
+    Account -->|"HELD_BY (12)"| Counterparty
+    Account -->|"HELD_BY (12)"| LegalEntity
+    Alert -->|"EVIDENCE (8)"| Transaction
+    Alert -->|"INVOLVES (9)"| Account
+    Convention -->|"APPLIES_TO (1)"| Country
+    Convention -->|"SOURCED_FROM (1)"| Document
+    Counterparty -->|"GUARANTEES (1)"| LegalEntity
+    Counterparty -->|"MARKET_MAKER_FOR (9)"| ETF
+    Counterparty -->|"MARKET_MAKER_FOR (7)"| Instrument
+    Counterparty -->|"MEMBER_OF (4)"| LegalEntity
+    Counterparty -->|"TRANSACTS_WITH (3)"| Counterparty
+    Counterparty -->|"TRANSACTS_WITH (5)"| LegalEntity
+    ETF -->|"HOLDS (4568)"| Equity
+    ETF -->|"HOLDS (4401)"| Instrument
+    ETF -->|"LISTED_ON (876)"| Venue
+    Instrument -->|"HOLDS (8741)"| Bond
+    Instrument -->|"HOLDS (5105)"| Equity
+    Instrument -->|"HOLDS (13705)"| Instrument
+    Instrument -->|"LISTED_ON (887)"| Venue
+    Issuer -->|"ISSUES (3966)"| Bond
+    Issuer -->|"ISSUES (3077)"| Equity
+    Issuer -->|"ISSUES (7015)"| Instrument
+    LegalEntity -->|"AUTHORIZED_PARTICIPANT_FOR (879)"| ETF
+    LegalEntity -->|"AUTHORIZED_PARTICIPANT_FOR (889)"| Instrument
+    LegalEntity -->|"DEPENDS_ON (2)"| Infrastructure
+    LegalEntity -->|"DOMICILED_IN (42)"| Country
+    LegalEntity -->|"GUARANTEES (3)"| Counterparty
+    LegalEntity -->|"GUARANTEES (1)"| LegalEntity
+    LegalEntity -->|"ISSUES (4775)"| Bond
+    LegalEntity -->|"ISSUES (3046)"| Equity
+    LegalEntity -->|"ISSUES (7713)"| Instrument
+    LegalEntity -->|"MARKET_MAKER_FOR (15)"| ETF
+    LegalEntity -->|"MARKET_MAKER_FOR (9)"| Instrument
+    LegalEntity -->|"MEMBER_OF (6)"| LegalEntity
+    LegalEntity -->|"REGULATED_BY (6)"| Regulator
+    LegalEntity -->|"SETTLES_AT (1)"| LegalEntity
+    LegalEntity -->|"SUBSIDIARY_OF (35)"| LegalEntity
+    LegalEntity -->|"TRANSACTS_WITH (7)"| Counterparty
+    LegalEntity -->|"TRANSACTS_WITH (2)"| LegalEntity
+    OptionChain -->|"LISTED_ON (1014)"| Venue
+    OptionChain -->|"REFERENCES (200)"| ETF
+    OptionChain -->|"REFERENCES (200)"| Instrument
+    Scenario -->|"AFFECTS (8)"| Infrastructure
+    Scenario -->|"AFFECTS (12)"| Issuer
+    Scenario -->|"AFFECTS (18)"| LegalEntity
+    Transaction -->|"EXECUTED_ON (49)"| Venue
+    Transaction -->|"FROM_ACCOUNT (98)"| Account
+    Transaction -->|"OF_INSTRUMENT (17)"| Equity
+    Transaction -->|"OF_INSTRUMENT (32)"| Instrument
+    Transaction -->|"TO_ACCOUNT (98)"| Account
+    Venue -->|"CLEARS_VIA (7)"| LegalEntity
+    Venue -->|"DEPENDS_ON (8)"| Infrastructure
+    Venue -->|"LOCATED_IN (15)"| Country
+    Venue -->|"OPERATED_BY (5)"| Issuer
+    Venue -->|"OPERATED_BY (10)"| LegalEntity
+    Venue -->|"SEGMENT_OF (5)"| Venue
+```
+<!-- schema:end -->

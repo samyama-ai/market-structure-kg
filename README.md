@@ -31,6 +31,12 @@ if looked up.
 | [`demo/`](demo/README.md) | The 45-minute recorded demo built on this graph |
 | [`benchmarks/`](benchmarks/README.md) | Ten questions with known answers |
 
+## Schema
+
+<!-- schema:begin -->
+The schema has 56 relationships, too many to read inline: see [docs/schema.md](docs/schema.md).
+<!-- schema:end -->
+
 ## Quick start — fresh load
 
 ```bash
